@@ -1,0 +1,17 @@
+# ==========================================
+# ResearchFlow Docker Compose
+# ==========================================
+version: "3.8"
+
+services:
+  researchflow:
+    build: .
+    container_name: researchflow
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./chroma_db:/app/chroma_db
+    env_file:
+      - .env
+    restart: unless-stopped
